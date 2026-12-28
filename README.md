@@ -1,59 +1,48 @@
-0x00. AirBnB clone - The console
-Description of the Project
-This is the first step towards building a first full web application: the AirBnB clone. This first step is very important because this is what will be used build during this project with all other following projects: HTML/CSS templating, database storage, API, front-end integration. This project focues on the console(backend)
-description of the command interpreter:
-how to start it
-how to use it
-examples
-How to start it: The AirBnB console can be run both interactively and non-interactively. To run the console in non-interactive mode, pipe any command into an execution of the file console.py at the command line.
-To run it interactively:
-This should be done:
+# AirBnB clone: the console
+
+This is the first part of the ALX AirBnB clone project, a full web application built step by step. This stage is the back end: a command interpreter that creates, shows, updates and deletes the application's objects and saves them to a JSON file. Later stages add HTML/CSS templating, database storage, an API and a front end.
+
+## Data models
+
+`BaseModel`, `User`, `State`, `City`, `Amenity`, `Place` and `Review`, stored through a `FileStorage` engine that serialises objects to JSON.
+
+## Starting the console
+
+Interactive mode:
+
+```
 $ ./console.py
-(hbnb) help
-
-Documented commands (type help <topic>):
-========================================
-EOF  help  quit
-
-(hbnb) 
-(hbnb) 
+(hbnb) create User
+<new object id>
 (hbnb) quit
 $
+```
 
-To run it non-interactively:
-This should be done:
+Non-interactive mode, by piping a command in:
+
+```
 $ echo "help" | ./console.py
-(hbnb)
+```
 
-Documented commands (type help <topic>):
-========================================
-EOF  help  quit
-(hbnb) 
-$
-$ cat test_help
-help
-$
-$ cat test_help | ./console.py
-(hbnb)
+## Commands
 
-Documented commands (type help <topic>):
-========================================
-EOF  help  quit
-(hbnb) 
-$
+| Command | Example | What it does |
+|---|---|---|
+| `create` | `create User` | Creates a new object, saves it and prints its id |
+| `show` | `show User <id>` | Prints an object |
+| `all` | `all` or `all User` | Prints all objects, or all of one class |
+| `update` | `update User <id> first_name "Betty"` | Sets or changes an attribute |
+| `destroy` | `destroy User <id>` | Deletes an object |
+| `count` | `count User` | Counts objects of a class |
+| `help` | `help create` | Shows help for a command |
+| `quit` / `EOF` | `quit` | Exits the console |
 
-How to use it:
-run ./console.py, this prompt "(hbnb)" will pop out
-$ ./console.py
-(hbnb) 
+## Tests
 
-Examples:
-To quit the console, do the following:
-$ ./console.py
-(hbnb) quit
-$
+```bash
+python3 -m unittest discover tests
+```
 
-To get help on create, do the following:
-$ ./console.py
-(hbnb) help create
-This template can be used for show, destroy, update, all, etc
+## Authors
+
+See [AUTHORS](AUTHORS).
